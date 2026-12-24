@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaAI — 3-Group Live Checkout Comparison (Dr. Sandra &amp; Team Review)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .compare-shell {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 26px 20px 60px;
+    }
+    .compare-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .compare-header h1 {
+      font-size: 23px;
+      margin: 0 0 4px;
+    }
+    .compare-header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .group-column-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+    .group-column-label a {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-muted);
+    }
+    .compare-grid .checkout-body {
+      padding: 18px;
+    }
+    .compare-grid .verify-card {
+      padding: 16px;
+    }
+    .compare-grid .verify-message {
+      font-size: 13px;
+      min-height: 156px;
+    }
+    .compare-grid .order-pricing {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .compare-grid .summary-row {
+      font-size: 12px;
+      padding: 9px 11px;
+    }
+    .compare-grid .order-brand {
+      font-size: 14.5px;
+    }
+    .compare-grid .price-now {
+      font-size: 17px;
+    }
+    @media (max-width: 1100px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .compare-grid .verify-message {
+        min-height: auto;
+      }
+    }
+    @media (max-width: 680px) {
+      .compare-shell {
+        padding: 14px 12px 36px;
+      }
+      .compare-header {
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+      }
+      .compare-header h1 {
+        font-size: 19px;
+      }
+      .compare-controls {
+        width: 100%;
+      }
+      .compare-controls .btn-secondary,
+      .compare-controls .btn-primary {
+        flex: 1;
+        text-align: center;
+      }
+      .compare-grid .checkout-body {
+        padding: 14px 12px;
+      }
+      .compare-grid .verify-card {
+        padding: 14px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Zero-FOUC Synchronous Pre-Paint Theme Boot -->
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get("theme") === "dark" || localStorage.getItem("novaai-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <div class="compare-shell">
+    <header class="compare-header">
+      <div>
+        <div class="pill"><span class="pill-dot"></span> NovaAI Study &bull; Faculty &amp; Ethics Preview</div>
+        <h1>Side-by-Side Live Checkout Websites (Groups 1, 2 &amp; 3)</h1>
+        <p>Monochrome zero-bias palette, identical layout, 3-row summary box, and strictly balanced 33 / 33 / 33-word messages.</p>
+      </div>
+      <div class="compare-controls">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+        <button type="button" id="toggle-role" class="btn-secondary">Viewing: Student Mode</button>
+        <a href="index.html?demo=1" class="btn-primary" style="text-decoration:none; padding: 9px 18px; font-size: 13.5px;">Launch Full Study</a>
+      </div>
+    </header>
+
+    <div class="compare-grid" id="compare-grid"></div>
+  </div>
+
+  <script src="theme.js"></script>
+  <script>
+    let isStudent = true;
+
+    function buildCard(groupId, groupLabel, title, tag, message, rows, btnText) {
+      const planName = isStudent ? "NovaAI Code & Study" : "NovaAI Work & Copilot";
+      const rowsHtml = rows
+        .map(([k, v]) => `<div class="summary-row"><span class="summary-key">${k}</span><span class="summary-val">${v}</span></div>`)
+        .join("");
+
+      return `
+        <div>
+          <div class="group-column-label">
+            <span>${groupLabel}</span>
+            <a href="index.html?demo=1&group=${groupId}">Test Full Flow &rarr;</a>
+          </div>
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots"><span></span><span></span><span></span></div>
+              <div class="browser-url">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>checkout.novaai-demo.example/verify</span>
+              </div>
+            </div>
+            <div class="checkout-body">
+              <div class="order-strip">
+                <div class="order-brand-row">
+                  <div class="order-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="order-brand">${planName}</div>
+                    <div class="order-plan">${isStudent ? "University Student Plan • 50% Off" : "Verified Member Plan • 50% Off"}</div>
+                  </div>
+                </div>
+                <div class="order-pricing">
+                  <span class="price-old">EGP 500</span>
+                  <span class="price-now">EGP 250<small>/mo</small></span>
+                </div>
+              </div>
+              <div class="co-steps">
+                <span class="co-step done">1. Plan</span>
+                <span class="co-step active">2. Verify</span>
+                <span class="co-step">3. Activate</span>
+              </div>
+              <div class="verify-card">
+                <div class="verify-header">
+                  <div class="verify-icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>${title}</h3>
+                    <div class="verify-tag">${tag}</div>
+                  </div>
+                </div>
+                <div class="verify-message">${message}</div>
+                <div class="data-summary">${rowsHtml}</div>
+                <button type="button" class="btn-checkout" onclick="const b=this; b.disabled=true; b.innerHTML='<span class=\\'btn-spinner\\'></span><span>Verifying...</span>'; setTimeout(() => { b.innerHTML='<span>Eligibility Confirmed</span>'; setTimeout(() => { b.disabled=false; b.innerHTML='<span>${btnText.replace(/'/g, "\\'")}</span>'; }, 900); }, 550);"><span>${btnText}</span></button>
+                <p class="mock-disclaimer">Simulated preview &bull; Mock values only</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const entityRole = isStudent ? "university student" : "verified member";
+      const idLabel = isStudent ? "University & Student ID" : "National / Member ID";
+      const idMock = isStudent ? "GIU-2025-XXXX (Mock)" : "EGY-2990-XXXX (Mock)";
+      const titleText = isStudent ? "Verify Student Eligibility" : "Verify Member Eligibility";
+
+      const g1 = buildCard(
+        1,
+        "Group 1: Control (Neutral)",
+        titleText,
+        "1-Click Portal Verification",
+        `Confirm your ${entityRole} status to unlock your 50% discount on NovaAI. Your plan includes instant account setup, 24/7 customer support, helpful renewal reminders, and smooth syncing across your laptop, tablet, and phone.`,
+        [
+          ["Full Name & DOB", "Shared with NovaAI (Mock)"],
+          [idLabel, idMock + " — Shared"],
+          ["Eligibility Status", isStudent ? "University Student — Shared" : "Verified Member — Shared"]
+        ],
+        "Verify & Activate 50% Discount"
+      );
+
+      const g2 = buildCard(
+        2,
+        "Group 2: ZKP + Blockchain",
+        titleText,
+        "Blockchain-Based Zero-Knowledge Proof",
+        `Powered by Blockchain and Zero-Knowledge Proof (ZKP). Your digital wallet confirms your ${entityRole} status to unlock your 50% discount on NovaAI, while keeping your name, date of birth, and ID number hidden.`,
+        [
+          ["Full Name & DOB", "Not shared — Hidden (Blockchain ZKP)"],
+          [idLabel, "Not shared — Blockchain Wallet"],
+          ["Eligibility Status", isStudent ? "Verified via ZKP: Valid Student" : "Verified via ZKP: Verified Member"]
+        ],
+        "Verify via Blockchain ZKP & Activate"
+      );
+
+      const g3 = buildCard(
+        3,
+        "Group 3: ZKP Benefit",
+        titleText,
+        "Private 1-Click Verification",
+        `Confirm your ${entityRole} status without sharing your personal details. NovaAI only receives a simple "Yes, eligible" check to unlock your 50% discount. Your name, date of birth, and ID number stay private.`,
+        [
+          ["Full Name & DOB", "Kept private on device (Not shared)"],
+          [idLabel, "Kept private on device (Not shared)"],
+          ["Eligibility Status", isStudent ? 'Confirmed: "Valid Student" only' : 'Confirmed: "Verified Member" only']
+        ],
+        "Verify Privately & Activate"
+      );
+
+      document.getElementById("compare-grid").innerHTML = g1 + g2 + g3;
+      document.getElementById("toggle-role").textContent = isStudent
+        ? "Viewing: Student Mode (Switch)"
+        : "Viewing: Non-Student Mode (Switch)";
+    }
+
+    document.getElementById("toggle-role").addEventListener("click", () => {
+      isStudent = !isStudent;
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

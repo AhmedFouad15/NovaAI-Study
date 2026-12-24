@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaAI — GIU Digital Checkout Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Zero-FOUC Synchronous Pre-Paint Theme Boot -->
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get("theme") === "dark" || localStorage.getItem("novaai-theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- Optional Demo Bar (Only visible when URL contains ?demo=1, ?group=1/2/3, ?ladder=..., or ?admin=1) -->
+  <div id="demo-bar" class="demo-bar hidden">
+    <div class="demo-bar-inner">
+      <span class="demo-badge">FACULTY / TEAM PREVIEW</span>
+      <div class="demo-controls">
+        <span>Group:</span>
+        <button type="button" class="demo-btn" data-set-group="1">G1: Control</button>
+        <button type="button" class="demo-btn" data-set-group="2">G2: ZKP + Blockchain</button>
+        <button type="button" class="demo-btn" data-set-group="3">G3: ZKP Benefit</button>
+        <span class="demo-sep">|</span>
+        <span>Ladder:</span>
+        <button type="button" class="demo-btn" data-set-ladder="routine">Half A: Routine</button>
+        <button type="button" class="demo-btn" data-set-ladder="health">Half B: Health</button>
+        <a href="demo_compare.html" class="demo-link">Side-by-Side</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Neutral Monochrome Topbar + Venom Light/Dark Toggle -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">NovaAI Study</span>
+          <span class="brand-sub">GIU Digital Commerce Research</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+
+        <div class="progress-wrap" aria-label="Study progress">
+          <span id="step-label" class="step-label">Step 1 of 6</span>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 16%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-card">
+      <!-- ============================================================
+           SCREEN 1: WELCOME & INFORMED CONSENT
+           ============================================================ -->
+      <section id="screen-welcome" class="screen active">
+        <div class="pill stagger-1"><span class="pill-dot"></span> GIU Academic Study &bull; 2&ndash;3 Minutes</div>
+        <h1 class="stagger-1">Experience a Modern Online Checkout Simulation</h1>
+        <p class="lead stagger-2">
+          Thank you for taking part in this study by researchers at the <strong>German International University (GIU)</strong>.
+          You will walk through a brief simulated subscription checkout and share your honest impressions.
+        </p>
+
+        <div class="trust-strip stagger-2">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 10h10M7 14h6" /></svg>
+            </div>
+            <strong>Mock Demo Only</strong>
+            <span>All brands, offers, and profile previews are fictional simulations.</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>
+            </div>
+            <strong>100% Anonymous</strong>
+            <span>No real name, ID number, email, or payment card is ever collected.</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15 15" /></svg>
+            </div>
+            <strong>2&ndash;3 Minutes</strong>
+            <span>Voluntary study &mdash; close the tab anytime if you wish to exit.</span>
+          </div>
+        </div>
+
+        <label class="consent-check stagger-3">
+          <input type="checkbox" id="consent-checkbox" />
+          <span>I am 18 or older, understand this simulation uses mock data with zero personal information collected, and agree to participate anonymously.</span>
+        </label>
+
+        <div class="actions stagger-3">
+          <button type="button" id="btn-start" class="btn-primary" disabled>
+            <span>Begin Simulation</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 2: STUDENT SCREENER & MOCK NOVA-AI PLAN PICKER
+           ============================================================ -->
+      <section id="screen-screener" class="screen">
+        <div class="pill stagger-1"><span class="pill-dot"></span> Step 2 &bull; Simulated Offer Setup</div>
+        <h2 class="stagger-1">Customize Your Mock NovaAI Checkout</h2>
+        <p class="muted stagger-1">Tell us your current status so we can show you the most realistic fictional offer.</p>
+
+        <div class="field-group stagger-2">
+          <label class="field-label">Are you currently enrolled as a university student?</label>
+          <div class="toggle-grid">
+            <button type="button" class="choice-card" data-student="yes">
+              <div class="choice-card-head">
+                <div class="card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+                </div>
+                <strong>Yes, I am a university student</strong>
+              </div>
+              <span>Preview simulated 50% student discount verification</span>
+            </button>
+            <button type="button" class="choice-card" data-student="no">
+              <div class="choice-card-head">
+                <div class="card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /></svg>
+                </div>
+                <strong>No, I am not currently a student</strong>
+              </div>
+              <span>Preview simulated 50% verified-member welcome offer</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="perk-picker-wrap" class="field-group hidden">
+          <label class="field-label" id="perk-picker-label">
+            Pick the fictional NovaAI subscription you would most want to claim (each plan is 50% off):
+          </label>
+          <p class="small-note">Simulated demo only &mdash; no real account or billing is created.</p>
+          <div class="perk-grid">
+            <button type="button" class="perk-card" data-perk="NovaAI Code & Study" data-price="250" data-old-price="500">
+              <div>
+                <div class="card-icon perk-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
+                </div>
+                <span class="perk-name">NovaAI Code &amp; Study</span>
+                <p>AI coding, debugging, and writing copilot with unlimited project analysis.</p>
+              </div>
+              <div class="perk-footer">
+                <span class="perk-price">EGP 250/mo</span>
+                <span class="perk-old">EGP 500</span>
+              </div>
+            </button>
+
+            <button type="button" class="perk-card" data-perk="NovaAI PDF & Exam Prep" data-price="150" data-old-price="300">
+              <div>
+                <div class="card-icon perk-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="13" y2="17" /></svg>
+                </div>
+                <span class="perk-name">NovaAI PDF &amp; Exam Prep</span>
+                <p>Instant lecture summaries, flashcard generation, and smart PDF Q&amp;A.</p>
+              </div>
+              <div class="perk-footer">
+                <span class="perk-price">EGP 150/mo</span>
+                <span class="perk-old">EGP 300</span>
+              </div>
+            </button>
+
+            <button type="button" class="perk-card" data-perk="NovaAI Cloud Workspace" data-price="200" data-old-price="400">
+              <div>
+                <div class="card-icon perk-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" /></svg>
+                </div>
+                <span class="perk-name">NovaAI Cloud Workspace</span>
+                <p>2 TB high-speed cloud drive, shared team decks, and AI slide studio.</p>
+              </div>
+              <div class="perk-footer">
+                <span class="perk-price">EGP 200/mo</span>
+                <span class="perk-old">EGP 400</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="btn-to-checkout" class="btn-primary" disabled>
+            <span>Open Simulated Checkout</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 3: CONTROLLED NOVA-AI CHECKOUT WEBSITE (GROUPS 1, 2, OR 3)
+           ============================================================ -->
+      <section id="screen-checkout" class="screen">
+        <div class="scenario-banner stagger-1">
+          <strong>Simulated Checkout Preview (Mock Data):</strong> Imagine you are claiming your
+          <strong id="banner-perk">NovaAI Code &amp; Study</strong> plan right now. Read the verification step carefully before clicking below.
+        </div>
+
+        <div class="browser-frame stagger-2">
+          <div class="browser-chrome">
+            <div class="browser-dots"><span></span><span></span><span></span></div>
+            <div class="browser-url">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span id="mock-url">checkout.novaai-demo.example/verify</span>
+            </div>
+          </div>
+
+          <div class="checkout-body">
+            <div class="order-strip">
+              <div class="order-brand-row">
+                <div class="order-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="order-brand" id="co-brand">NovaAI Code &amp; Study</div>
+                  <div class="order-plan" id="co-plan">University Student Plan &bull; 50% Discount</div>
+                </div>
+              </div>
+              <div class="order-pricing">
+                <span class="price-old" id="co-price-old">EGP 500</span>
+                <span class="price-now"><span id="co-price-now">EGP 250</span><small>/mo</small></span>
+              </div>
+            </div>
+
+            <div class="co-steps">
+              <span class="co-step done">1. Select Plan</span>
+              <span class="co-step active">2. Verify Eligibility</span>
+              <span class="co-step">3. Activate</span>
+            </div>
+
+            <!-- Strictly identical visual structure across Groups 1, 2, and 3 -->
+            <div class="verify-card">
+              <div class="verify-header">
+                <div class="verify-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 id="co-title">Verify Student Eligibility</h3>
+                  <div class="verify-tag" id="co-tag">1-Click Account Verification</div>
+                </div>
+              </div>
+
+              <div class="verify-message" id="co-message"></div>
+              <div class="data-summary" id="co-summary"></div>
+
+              <!-- Group 1 Control Only: Interactive Mock Personal Identity Inputs + Random Generator -->
+              <div id="co-identity-form" class="mock-form-section hidden">
+                <div class="mock-form-head">
+                  <div>
+                    <span class="mock-form-title">Personal Verification Details</span>
+                    <span class="mock-form-hint">Type random fake info or click Generate</span>
+                  </div>
+                  <button type="button" id="btn-fill-random-identity" class="btn-mini">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 3 21 3 21 8" /><line x1="4" y1="20" x2="21" y2="3" /><polyline points="21 16 21 21 16 21" /><line x1="15" y1="15" x2="21" y2="21" /></svg>
+                    <span>Generate Random</span>
+                  </button>
+                </div>
+                <div class="mock-input-grid">
+                  <div class="mock-field">
+                    <label for="mock-fullname">Full Name</label>
+                    <input type="text" id="mock-fullname" autocomplete="off" placeholder="e.g., Karim Tarek (fake)" />
+                  </div>
+                  <div class="mock-field">
+                    <label for="mock-dob">Date of Birth</label>
+                    <input type="text" id="mock-dob" autocomplete="off" placeholder="e.g., 14/05/2003" />
+                  </div>
+                  <div class="mock-field">
+                    <label for="mock-idnum" id="mock-idnum-label">University &amp; Student ID</label>
+                    <input type="text" id="mock-idnum" autocomplete="off" placeholder="e.g., GIU-2025-4821" />
+                  </div>
+                  <div class="mock-field">
+                    <label for="mock-email">Email Address</label>
+                    <input type="text" id="mock-email" autocomplete="off" placeholder="e.g., k.tarek@demo.edu" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- All 3 Groups: Realistic Simulated Credit Card Box + 1-Click Random Generator -->
+              <div class="mock-form-section">
+                <div class="mock-form-head">
+                  <div>
+                    <span class="mock-form-title">Payment Card Details</span>
+                    <span class="mock-form-hint">Enter fake test card or click Generate</span>
+                  </div>
+                  <button type="button" id="btn-fill-random-card" class="btn-mini">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 3 21 3 21 8" /><line x1="4" y1="20" x2="21" y2="3" /><polyline points="21 16 21 21 16 21" /><line x1="15" y1="15" x2="21" y2="21" /></svg>
+                    <span>Generate Random</span>
+                  </button>
+                </div>
+                <div class="mock-input-grid">
+                  <div class="mock-field mock-field-full">
+                    <label for="mock-card-holder">Name on Card</label>
+                    <input type="text" id="mock-card-holder" autocomplete="off" placeholder="e.g., Karim Tarek (fake)" />
+                  </div>
+                  <div class="mock-field mock-field-full">
+                    <label for="mock-card-num">Card Number</label>
+                    <input type="text" id="mock-card-num" autocomplete="off" placeholder="4242 0000 0000 0000" />
+                  </div>
+                  <div class="mock-field">
+                    <label for="mock-card-exp">Expiry Date (MM/YY)</label>
+                    <input type="text" id="mock-card-exp" autocomplete="off" placeholder="08/29" />
+                  </div>
+                  <div class="mock-field">
+                    <label for="mock-card-cvc">CVV</label>
+                    <input type="text" id="mock-card-cvc" autocomplete="off" placeholder="742" />
+                  </div>
+                </div>
+              </div>
+
+              <div id="co-validation-msg" class="form-error hidden" style="margin: 0 0 12px;"></div>
+
+              <button type="button" id="btn-mock-verify" class="btn-checkout">
+                <span id="co-btn-spinner" class="btn-spinner hidden"></span>
+                <svg id="co-btn-check" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg>
+                <span id="co-btn-text">Verify &amp; Continue</span>
+              </button>
+
+              <p class="mock-disclaimer">
+                Simulated checkout only &bull; Enter random/fake text &bull; Nothing typed here is saved or transmitted
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 4: PART 1 — SCALES, CHECKS, QUIZ & FORCED CHOICE
+           ============================================================ -->
+      <section id="screen-part1" class="screen">
+        <div class="pill"><span class="pill-dot"></span> Step 4 &bull; Checkout Evaluation</div>
+        <h2>How Did That Checkout Feel?</h2>
+        <p class="muted">
+          Rate each statement based strictly on the <strong>NovaAI checkout screen</strong> you just experienced
+          (<strong>1 = Strongly Disagree</strong> &rarr; <strong>7 = Strongly Agree</strong>).
+        </p>
+
+        <form id="form-part1">
+          <div id="likert-container"></div>
+
+          <div class="section-divider"><span>Checkout Message Checks</span></div>
+          <div id="manip-container"></div>
+
+          <div class="section-divider"><span>Quick 3-Question Understanding Check</span></div>
+          <p class="small-note">Answer based on what the checkout screen you saw actually did with your simulated data.</p>
+
+          <div class="quiz-block">
+            <p class="q-text"><strong>1.</strong> After completing the checkout screen you just saw, does <strong>NovaAI</strong> receive a copy of your <strong>Date of Birth</strong>?</p>
+            <label class="radio-row"><input type="radio" name="quiz_dob" value="yes" required /> Yes, NovaAI receives and stores it.</label>
+            <label class="radio-row"><input type="radio" name="quiz_dob" value="no" /> No, NovaAI only receives confirmation of eligibility.</label>
+            <label class="radio-row"><input type="radio" name="quiz_dob" value="unsure" /> I am not sure.</label>
+          </div>
+
+          <div class="quiz-block">
+            <p class="q-text"><strong>2.</strong> If <strong>NovaAI</strong> suffers a data breach next month, could hackers steal your <strong>Student / National ID number</strong> from that verification step?</p>
+            <label class="radio-row"><input type="radio" name="quiz_breach" value="yes" required /> Yes, because my ID number was shared during verification.</label>
+            <label class="radio-row"><input type="radio" name="quiz_breach" value="no" /> No, because my ID number was never sent to NovaAI.</label>
+            <label class="radio-row"><input type="radio" name="quiz_breach" value="unsure" /> I am not sure.</label>
+          </div>
+
+          <div class="quiz-block">
+            <p class="q-text"><strong>3.</strong> Which statement best describes how <strong>NovaAI</strong> verified your eligibility?</p>
+            <label class="radio-row"><input type="radio" name="quiz_mech" value="shared_docs" required /> NovaAI received my personal profile details directly.</label>
+            <label class="radio-row"><input type="radio" name="quiz_mech" value="zkp_proof" /> Eligibility was verified privately without revealing my personal details.</label>
+            <label class="radio-row"><input type="radio" name="quiz_mech" value="no_check" /> NovaAI skipped verification and trusted my word.</label>
+            <label class="radio-row"><input type="radio" name="quiz_mech" value="unsure" /> I am not sure.</label>
+          </div>
+
+          <div class="section-divider"><span>Simulated Checkout Preference</span></div>
+          <div class="quiz-block">
+            <p class="q-text">
+              Imagine you are checking out on <strong>NovaAI</strong> right now for <strong class="price-ref">EGP 250/month</strong>.
+              Even if the private wallet required <strong>15 extra seconds</strong> to scan a QR code, which option would you choose?
+            </p>
+            <label class="choice-option-card">
+              <input type="radio" name="forced_choice" value="standard" required />
+              <div>
+                <strong>Option A &mdash; Standard Portal Verification (10 seconds, <span class="price-ref-short">EGP 250/mo</span>)</strong>
+                <span>Connect your account and share your full name, date of birth, and ID number.</span>
+              </div>
+            </label>
+            <label class="choice-option-card">
+              <input type="radio" name="forced_choice" value="zkp_private" />
+              <div>
+                <strong>Option B &mdash; Zero-Knowledge Private Wallet (25 seconds QR scan, <span class="price-ref-short">EGP 250/mo</span>)</strong>
+                <span>Scan a QR code to prove eligibility while keeping your name, date of birth, and ID private.</span>
+              </div>
+            </label>
+          </div>
+
+          <div id="part1-error" class="form-error hidden">Please answer all questions before continuing.</div>
+          <div class="actions">
+            <button type="submit" class="btn-primary">
+              <span>Continue to Final Scenario</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 5: PART 2 — 50/50 BETWEEN-SUBJECTS DISCOUNT LADDER (SECRET ESCALATION)
+           ============================================================ -->
+      <section id="screen-ladder" class="screen">
+        <div class="pill stagger-1"><span class="pill-dot"></span> Step 5 &bull; Final Simulated Trade-Off</div>
+        <h2 class="stagger-1">Would You Trade a Discount for Privacy?</h2>
+
+        <div class="ladder-scenario-card stagger-2" id="ladder-scenario-box"></div>
+
+        <div id="ladder-step-area" class="ladder-step-area">
+          <p class="ladder-prompt" id="ladder-prompt">
+            Which checkout option would you choose for this purchase?
+          </p>
+
+          <div class="ladder-options">
+            <button type="button" class="ladder-btn" id="btn-ladder-standard">
+              <span class="ladder-badge" id="std-badge">SAVE EGP 5 &bull; 2% OFF</span>
+              <strong id="std-title">Standard Data-Sharing Checkout</strong>
+              <div class="ladder-price-row">
+                <span class="ladder-price" id="std-price">EGP 245</span>
+                <span class="ladder-strike" id="std-strike">EGP 250</span>
+              </div>
+              <span class="ladder-desc" id="std-desc">Shares your full name, date of birth, and ID record to apply the discount.</span>
+            </button>
+
+            <button type="button" class="ladder-btn" id="btn-ladder-zkp">
+              <span class="ladder-badge">FULL PRICE &bull; PRIVATE</span>
+              <strong>Zero-Knowledge Private Checkout</strong>
+              <div class="ladder-price-row">
+                <span class="ladder-price" id="zkp-price">EGP 250</span>
+              </div>
+              <span class="ladder-desc" id="zkp-desc">Proves eligibility without sharing your name, date of birth, or ID record.</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 6: ANONYMOUS DEMOGRAPHICS & SUBMISSION
+           ============================================================ -->
+      <section id="screen-demo" class="screen">
+        <div class="pill stagger-1"><span class="pill-dot"></span> Step 6 &bull; Anonymous Background</div>
+        <h2 class="stagger-1">Almost Done &mdash; 4 Quick Questions</h2>
+        <p class="muted stagger-1">Used only to describe our overall sample. Zero identifying information is collected.</p>
+
+        <form id="form-demo" class="stagger-2">
+          <div class="demo-grid">
+            <div class="field-group">
+              <label class="field-label" for="demo-age">Age Group</label>
+              <select id="demo-age" name="age_group" required>
+                <option value="">Select...</option>
+                <option value="18-21">18 &ndash; 21</option>
+                <option value="22-25">22 &ndash; 25</option>
+                <option value="26-34">26 &ndash; 34</option>
+                <option value="35+">35 or older</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="demo-gender">Gender</label>
+              <select id="demo-gender" name="gender" required>
+                <option value="">Select...</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="prefer_not">Prefer not to say</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="demo-field">Field of Study / Background</label>
+              <select id="demo-field" name="background" required>
+                <option value="">Select...</option>
+                <option value="cs_eng">Computer Science / Engineering</option>
+                <option value="business_mkt">Business / Marketing / Economics</option>
+                <option value="other_uni">Other University Major</option>
+                <option value="working_prof">Working Professional / Graduate</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="demo-crypto">Familiarity with Blockchain &amp; Cryptography</label>
+              <select id="demo-crypto" name="tech_familiarity" required>
+                <option value="">Select...</option>
+                <option value="1">1 &mdash; Not familiar at all</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7 &mdash; Very familiar / technical</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="btn-submit-final" class="btn-primary">
+              <span>Submit Anonymous Response</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12" /></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 7: DEBRIEF & THANK YOU
+           ============================================================ -->
+      <section id="screen-thanks" class="screen">
+        <div class="pill stagger-1"><span class="pill-dot"></span> Complete &bull; Thank You</div>
+        <h2 class="stagger-1">Your Anonymous Response Has Been Recorded</h2>
+        <p class="lead stagger-2">
+          Thank you for contributing to digital commerce research at the
+          <strong>German International University (GIU), Cairo</strong>.
+        </p>
+
+        <div id="sync-status" class="small-note stagger-2"></div>
+
+        <div class="info-box stagger-2">
+          <h3>Study Debrief</h3>
+          <p>
+            This study investigates whether privacy-preserving cryptographic verification (Zero-Knowledge Proofs &amp; Decentralized Identity)
+            increases consumer trust, simulated purchasing, and willingness to pay compared to standard personal-data checkout, and
+            compares how different communication frames affect consumer understanding and trust. All brands (including NovaAI and
+            CareLink Telehealth), prices, and accounts shown were fictional simulations; zero personal data was collected.
+          </p>
+        </div>
+
+        <form id="form-debrief-comment" class="feedback-box stagger-3">
+          <label class="field-label" for="debrief-comment">Optional: Share Your Thoughts</label>
+          <p class="small-note">Feel free to share any thoughts, reactions, or comments about digital checkout or privacy (anonymous &amp; optional).</p>
+          <textarea id="debrief-comment" name="open_comment" rows="3" maxlength="1500" placeholder="Write anything you'd like to share..."></textarea>
+          <div class="feedback-actions">
+            <span id="comment-status" class="small-note" style="margin:0;"></span>
+            <button type="submit" id="btn-send-comment" class="btn-secondary">Submit Comment</button>
+          </div>
+        </form>
+
+        <div id="export-panel" class="export-panel hidden stagger-3">
+          <div class="export-head">
+            <strong>Your Anonymous Response Receipt</strong>
+            <button type="button" id="btn-download-csv" class="btn-secondary">Download Response CSV</button>
+          </div>
+          <pre id="response-preview" class="code-preview"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      GIU Digital Commerce Research &bull; Ahmed &amp; Khaled &bull; German International University, Cairo
+    </footer>
+  </div>
+
+  <!-- Pre-Checkout Attention Reminder Modal -->
+  <div id="pre-checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+      </div>
+      <h3 id="modal-title">Before You Proceed</h3>
+      <p class="modal-text">
+        Please read everything on the upcoming checkout screen carefully, and feel free to give us your honest opinion &mdash; there are no right or wrong answers.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="btn-modal-back" class="btn-secondary">Back</button>
+        <button type="button" id="btn-modal-proceed" class="btn-primary">
+          <span>Got It &mdash; Proceed</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="theme.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
